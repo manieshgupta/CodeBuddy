@@ -15,17 +15,23 @@ app.set("trust proxy", 1);
 const TIMEOUT_MS = 15000; // per-provider timeout before falling back to the next one
 
 // ---------- Clients ----------
-const groq = new OpenAI({
-    apiKey: process.env.GROQ_API_KEY,
-    baseURL: "https://api.groq.com/openai/v1",
-});
+const groq = process.env.GROQ_API_KEY
+    ? new OpenAI({
+          apiKey: process.env.GROQ_API_KEY,
+          baseURL: "https://api.groq.com/openai/v1",
+      })
+    : null;
 
-const vercelGateway = new OpenAI({
-    apiKey: process.env.AI_GATEWAY_API_KEY,
-    baseURL: "https://ai-gateway.vercel.sh/v1", // verify in Vercel's AI Gateway docs
-});
+const vercelGateway = process.env.AI_GATEWAY_API_KEY
+    ? new OpenAI({
+          apiKey: process.env.AI_GATEWAY_API_KEY,
+          baseURL: "https://ai-gateway.vercel.sh/v1",
+      })
+    : null;
 
-const gemini = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const gemini = process.env.GEMINI_API_KEY
+    ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+    : null;
 
 // ---------- Helpers ----------
 function withTimeout(promise, ms, label) {
@@ -36,22 +42,38 @@ function withTimeout(promise, ms, label) {
     return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-function buildPrompt(code, language) {
+const STYLE_INSTRUCTIONS = {
+    "plain-english":
+        "- Write 2 to 3 short, natural conversational paragraphs in warm everyday English as if explaining it to a non-technical friend. Do NOT use numbered lists, bullet lists, or line-by-line code references; avoid quoting raw syntax unless truly necessary, use a simple everyday analogy if helpful, and end with a single-sentence takeaway starting with `> **In short:** `.",
+    "step-by-step":
+        "- Give a crisp one-line overview, then a clear numbered line-by-line walkthrough explaining what each step accomplishes in order.",
+    "quick-summary":
+        "- Keep the whole answer under 120 words. Give a concise high-level summary in 2-3 sentences followed by 3 short bullet takeaways.",
+};
+
+function buildPrompt(code, language, style = "plain-english") {
     const lang = language || "programming";
-    return `Explain the following ${lang} code to a beginner.
+    const chosenStyle = STYLE_INSTRUCTIONS[style] || STYLE_INSTRUCTIONS["plain-english"];
 
-Rules:
-- Keep the whole answer under 250 words.
-- Use a short intro (1-2 sentences), then a numbered step-by-step walkthrough.
-- Mention only the key concepts. No horizontal rules, no "what it does / why it's needed" repetition.
-- Always finish your final sentence.
-
-\`\`\`${language || ""}
-${code}
-\`\`\``;
+    return [
+        `Explain the following ${lang} code to an everyday reader.`,
+        "",
+        "Rules:",
+        "- Keep the whole answer under 250 words.",
+        chosenStyle,
+        '- Mention only the key ideas. No horizontal rules, no "what it does / why it\'s needed" repetition.',
+        "- Always finish your final sentence.",
+        "",
+        "```" + (language || ""),
+        code,
+        "```",
+    ].join("\n");
 }
 
-async function callOpenAICompatible(client, model, prompt) {
+async function callOpenAICompatible(client, model, prompt, label) {
+    if (!client) {
+        throw new Error(`${label} API key is not configured`);
+    }
     const r = await client.chat.completions.create(
         {
             model,
@@ -70,6 +92,9 @@ async function callOpenAICompatible(client, model, prompt) {
 }
 
 async function callGemini(prompt, code) {
+    if (!gemini) {
+        throw new Error("gemini API key is not configured");
+    }
     const thinkingLevel = code.length > 1500 ? "medium" : "low";
     const response = await gemini.interactions.create({
         model: "gemini-3.8-flash",
@@ -92,12 +117,17 @@ async function callGemini(prompt, code) {
 const providers = [
     {
         name: "groq",
-        run: (prompt) => callOpenAICompatible(groq, "openai/gpt-oss-120b", prompt),
+        run: (prompt) => callOpenAICompatible(groq, "openai/gpt-oss-120b", prompt, "groq"),
     },
     {
         name: "vercel-nemotron",
         run: (prompt) =>
-            callOpenAICompatible(vercelGateway, "nvidia/nemotron-3.5-lightning-free", prompt),
+            callOpenAICompatible(
+                vercelGateway,
+                "nvidia/nemotron-3.5-lightning-free",
+                prompt,
+                "vercel-nemotron"
+            ),
     },
     {
         name: "gemini",
@@ -147,19 +177,20 @@ app.get("/health", (req, res) => res.sendStatus(200));
 
 app.post("/api/explain-code", async (req, res) => {
     try {
-        const { code, language } = req.body;
+        const { code, language, style } = req.body ?? {};
 
-        if (!code || typeof code !== "string") {
+        if (!code || typeof code !== "string" || !code.trim()) {
             return res.status(400).json({ error: "Code is required" });
         }
 
-        const prompt = buildPrompt(code, language);
+        const prompt = buildPrompt(code, language, style);
         const { text, provider } = await explainWithFallback(prompt, code);
 
         console.log(`Explanation generated by: ${provider}`);
         res.json({
             explanation: text,
             language: language || "unknown",
+            style: style || "plain-english",
             provider,
         });
     } catch (err) {

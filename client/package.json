@@ -17,8 +17,7 @@
     "react-error-boundary": "^4.0.13",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.7",
-    "remark-gfm": "^4.0.1",
-    "three": "^0.187.0"
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",

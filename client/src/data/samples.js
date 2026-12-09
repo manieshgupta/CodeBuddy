@@ -2,201 +2,265 @@ export const SUPPORTED_LANGUAGES = [
   {
     id: "python",
     label: "Python",
-    short: "PY",
-    accent: "text-sky-300",
-    dot: "bg-sky-400",
-    badge: "bg-sky-500/15 text-sky-300 border-sky-400/25",
-    file: "tip_calculator.py",
-    code: `def split_bill(total, people, tip_percent=15):
-    tip_amount = total * (tip_percent / 100)
-    grand_total = total + tip_amount
-    return round(grand_total / people, 2)`,
-    steps: [
-      {
-        line: 0,
-        title: "Sets up the recipe",
-        body: "Creates a reusable helper that takes the bill total, group size, and an optional 15% tip.",
-      },
-      {
-        line: 1,
-        title: "Figures out the tip",
-        body: "Turns the percentage into a dollar amount and adds it onto the original bill.",
-      },
-      {
-        line: 3,
-        title: "Splits it evenly",
-        body: "Divides the final total by the number of people and rounds neatly to two decimals.",
-      },
-    ],
+    ext: ".py",
+    dot: "bg-[#1D4ED8]",
+    pill: "bg-[#1D4ED8]/10 text-[#1D4ED8] border-[#1D4ED8]/20",
+    sampleTitle: "Monthly Budget Check",
+    code: `def check_budget(expenses, limit):
+    spent = sum(expenses)
+    remaining = limit - spent
+    if remaining < 0:
+        return f"Over budget by \${abs(remaining):.2f}"
+    return f"You still have \${remaining:.2f} left"`,
   },
   {
     id: "javascript",
     label: "JavaScript",
-    short: "JS",
-    accent: "text-amber-300",
-    dot: "bg-amber-400",
-    badge: "bg-amber-500/15 text-amber-300 border-amber-400/25",
-    file: "greeting.js",
-    code: `function getGreeting(hour, name) {
-  if (hour < 12) return "Good morning, " + name;
-  if (hour < 18) return "Good afternoon, " + name;
-  return "Good evening, " + name;
+    ext: ".js",
+    dot: "bg-[#FF4F17]",
+    pill: "bg-[#FF4F17]/10 text-[#C2410C] border-[#FF4F17]/25",
+    sampleTitle: "Checkout Button Logic",
+    code: `function applyPromo(cartTotal, code) {
+  if (code === "WELCOME10" && cartTotal >= 25) {
+    return Number((cartTotal * 0.9).toFixed(2));
+  }
+  return cartTotal;
 }`,
-    steps: [
-      {
-        line: 0,
-        title: "Checks the time of day",
-        body: "Takes the current hour and a person's name to pick the right welcome message.",
-      },
-      {
-        line: 1,
-        title: "Morning or afternoon",
-        body: "Before noon it greets with morning; before 6 PM it switches to afternoon.",
-      },
-      {
-        line: 3,
-        title: "Friendly evening fallback",
-        body: "For any later hour, it automatically returns a warm evening greeting.",
-      },
-    ],
   },
   {
     id: "cpp",
     label: "C++",
-    short: "C++",
-    accent: "text-indigo-300",
-    dot: "bg-indigo-400",
-    badge: "bg-indigo-500/15 text-indigo-300 border-indigo-400/25",
-    file: "find_highest.cpp",
-    code: `int findHighest(int scores[], int count) {
-    int best = scores[0];
+    ext: ".cpp",
+    dot: "bg-[#15803D]",
+    pill: "bg-[#15803D]/10 text-[#15803D] border-[#15803D]/25",
+    sampleTitle: "Find Top Exam Score",
+    code: `int findTopScore(int scores[], int count) {
+    int highest = scores[0];
     for (int i = 1; i < count; i++) {
-        if (scores[i] > best) best = scores[i];
+        if (scores[i] > highest) highest = scores[i];
     }
-    return best;
+    return highest;
 }`,
-    steps: [
-      {
-        line: 1,
-        title: "Starts with the first score",
-        body: "Assumes the very first number in the list is the highest score so far.",
-      },
-      {
-        line: 2,
-        title: "Compares each score in order",
-        body: "Walks through the rest of the list one item at a time, updating the top score whenever it spots a bigger one.",
-      },
-      {
-        line: 5,
-        title: "Hands back the winner",
-        body: "Once every score has been checked, it returns the highest value found.",
-      },
-    ],
   },
   {
     id: "java",
     label: "Java",
-    short: "Java",
-    accent: "text-rose-300",
-    dot: "bg-rose-400",
-    badge: "bg-rose-500/15 text-rose-300 border-rose-400/25",
-    file: "PasswordCheck.java",
-    code: `boolean isStrong(String password) {
-    boolean longEnough = password.length() >= 8;
-    boolean hasNumber = password.matches(".*\\\\d.*");
-    return longEnough && hasNumber;
+    ext: ".java",
+    dot: "bg-[#7C2D12]",
+    pill: "bg-[#7C2D12]/10 text-[#7C2D12] border-[#7C2D12]/20",
+    sampleTitle: "Password Rule Checker",
+    code: `boolean isSafePassword(String text) {
+    boolean longEnough = text.length() >= 8;
+    boolean hasDigit = text.matches(".*\\\\d.*");
+    return longEnough && hasDigit;
 }`,
-    steps: [
+  },
+];
+
+export const EXPLANATION_STYLES = [
+  {
+    id: "plain-english",
+    label: "Plain English",
+    resultTitle: "Plain-English Explanation",
+    badge: "Reading Level: Beginner",
+    helper: "Warm, conversational everyday language with zero jargon.",
+  },
+  {
+    id: "step-by-step",
+    label: "Step-by-Step",
+    resultTitle: "Step-by-Step Guide",
+    badge: "Reading Level: Walkthrough",
+    helper: "Numbered line-by-line flow from top to bottom.",
+  },
+  {
+    id: "quick-summary",
+    label: "Quick Summary",
+    resultTitle: "Quick Summary",
+    badge: "Reading Level: Executive",
+    helper: "Short 30-second overview of the main goal.",
+  },
+];
+
+export const SPLIT_SHEET_PRESETS = [
+  {
+    id: "excel-script",
+    tabLabel: "Excel-Style Data Script",
+    language: "python",
+    languageLabel: "Python",
+    fileName: "clean_sales_sheet.py",
+    summary:
+      "Reads a list of monthly orders, removes cancelled rows, and totals up the real revenue.",
+    pairs: [
       {
-        line: 1,
-        title: "Checks minimum length",
-        body: "Verifies the password has at least 8 characters so it is not too short.",
+        code: "def monthly_revenue(rows):",
+        english:
+          "Creates a reusable calculation named monthly_revenue that accepts a table of order rows.",
+        tag: "Setup",
       },
       {
-        line: 2,
-        title: "Looks for a number",
-        body: "Scans the text to confirm there is at least one digit somewhere inside.",
+        code: '    active = [r for r in rows if r["status"] != "cancelled"]',
+        english:
+          "Filters out any order marked as cancelled so only real, completed sales remain.",
+        tag: "Filter",
       },
       {
-        line: 3,
-        title: "Approves only if both pass",
-        body: "Returns true only when the password meets both rules at the same time.",
+        code: '    total = sum(r["amount"] for r in active)',
+        english:
+          "Adds up the dollar amount from every remaining active order, just like an Excel SUM formula.",
+        tag: "Calculate",
+      },
+      {
+        code: "    return round(total, 2)",
+        english:
+          "Hands back the final revenue neatly rounded to two decimal places for clean reporting.",
+        tag: "Result",
+      },
+    ],
+  },
+  {
+    id: "checkout-logic",
+    tabLabel: "Checkout Button Logic",
+    language: "javascript",
+    languageLabel: "JavaScript",
+    fileName: "checkoutButton.js",
+    summary:
+      "Checks if a customer qualifies for free shipping and a promo discount before charging their card.",
+    pairs: [
+      {
+        code: "function calculateCheckout(subtotal, promoCode) {",
+        english:
+          "Starts the checkout math using the cart subtotal and whatever coupon code the shopper typed.",
+        tag: "Inputs",
+      },
+      {
+        code: '  const discount = promoCode === "SAVE15" ? subtotal * 0.15 : 0;',
+        english:
+          'Takes 15% off if the shopper entered "SAVE15"; otherwise leaves the discount at zero.',
+        tag: "Discount",
+      },
+      {
+        code: "  const shipping = subtotal - discount >= 50 ? 0 : 6.99;",
+        english:
+          "Makes shipping free whenever the discounted cart is $50 or more; below that, adds $6.99.",
+        tag: "Shipping",
+      },
+      {
+        code: "  return Number((subtotal - discount + shipping).toFixed(2));",
+        english:
+          "Combines the subtotal, discount, and shipping into one clean final price ready for payment.",
+        tag: "Total",
+      },
+    ],
+  },
+  {
+    id: "customer-query",
+    tabLabel: "Customer Database Query",
+    language: "java",
+    languageLabel: "Java",
+    fileName: "VipCustomers.java",
+    summary:
+      "Scans a list of customer accounts and picks out active VIP members who ordered this year.",
+    pairs: [
+      {
+        code: "List<Customer> findActiveVips(List<Customer> all) {",
+        english:
+          "Takes your full customer directory and prepares to return a shorter list of matching VIPs.",
+        tag: "Directory",
+      },
+      {
+        code: "    return all.stream()",
+        english:
+          "Opens a clean assembly line to inspect every customer record one by one.",
+        tag: "Scan",
+      },
+      {
+        code: "        .filter(c -> c.isActive() && c.ordersThisYear() >= 5)",
+        english:
+          "Keeps only people whose account is still active and who placed at least 5 orders this year.",
+        tag: "Criteria",
+      },
+      {
+        code: "        .toList();",
+        english:
+          "Packages the matching VIP customers into a fresh list you can send an invite or thank-you note to.",
+        tag: "Output",
       },
     ],
   },
 ];
 
-export const USE_CASES = [
+export const STORYBOARD_STEPS = [
   {
-    id: "students",
-    label: "Students & Beginners",
-    badge: "Learning Faster",
-    headline: "Turn tricky homework snippets into clear study notes.",
+    number: "01",
+    title: "Paste any snippet",
+    shortTitle: "Paste or drop a file",
     description:
-      "Stuck on a class assignment or textbook example at midnight? Paste the code and get a calm, numbered walkthrough that explains what each part actually does.",
-    highlights: [
-      "Friendly explanations written for real people, not textbooks",
-      "Short, focused summaries you can read in under 30 seconds",
-      "Copy explanations straight into your study doc in one click",
+      "Copy a confusing block from class notes, a colleague's message, or a tutorial—or drop in a small code file directly.",
+    visualTag: "Step 01 • Input",
+    visualHeadline: "No account walls or formatting needed.",
+    visualPoints: [
+      "Supports JavaScript, Python, Java, and C++",
+      "Upload a file or paste straight from your clipboard",
+      "Clean warm-paper canvas with crisp line numbers",
     ],
-    sampleLanguage: "cpp",
-    sampleCode: SUPPORTED_LANGUAGES[2].code,
-    previewTitle: "Homework Helper",
-    previewQuote:
-      "Instead of staring at a loop for 40 minutes, I saw what each line was doing in 10 seconds.",
   },
   {
-    id: "builders",
-    label: "Self-Taught Builders",
-    badge: "Unblock Momentum",
-    headline: "Make sense of tutorials and starter code without slowing down.",
+    number: "02",
+    title: "Pick your reading level",
+    shortTitle: "Choose how it reads",
     description:
-      "Copy-pasting code from a guide is easy—knowing how to change it for your own idea is the hard part. CodeBuddy breaks down every step so you stay in control.",
-    highlights: [
-      "Understand unfamiliar functions before editing them",
-      "Works seamlessly across JavaScript, Python, Java, and C++",
-      "No account walls or setup—just open, paste, and learn",
+      "Decide whether you want friendly plain English, a numbered step-by-step walkthrough, or a 30-second quick summary.",
+    visualTag: "Step 02 • Style",
+    visualHeadline: "Tailored to how much detail you want today.",
+    visualPoints: [
+      "Plain English — warm, everyday language for beginners",
+      "Step-by-Step — numbered flow from top to bottom",
+      "Quick Summary — the big picture before a meeting",
     ],
-    sampleLanguage: "javascript",
-    sampleCode: SUPPORTED_LANGUAGES[1].code,
-    previewTitle: "Side-Project Companion",
-    previewQuote:
-      "Now I actually understand the tutorial snippets I use instead of guessing and hoping they work.",
   },
   {
-    id: "teams",
-    label: "Teams & Founders",
-    badge: "Shared Clarity",
-    headline: "Get up to speed on unfamiliar code before your next meeting.",
+    number: "03",
+    title: "Read it like a friend explained it",
+    shortTitle: "Keep & share clarity",
     description:
-      "Whether you are reviewing a teammate's work or stepping into an older project, get the plain-English big picture fast so everyone stays aligned.",
-    highlights: [
-      "Clear opening summary plus step-by-step logic breakdown",
-      "Spot what a block of code intends to do in seconds",
-      "Share clean explanations with non-technical teammates",
+      "Get a calm, typeset explanation sheet in seconds. Copy it into study notes, download a Markdown handout, or revisit it later in your history.",
+    visualTag: "Step 03 • Clarity",
+    visualHeadline: "Typeset like a book, ready to save.",
+    visualPoints: [
+      "One-click copy or Markdown download",
+      "Saved automatically in your local History drawer",
+      "Zero walls of dense textbook phrasing",
     ],
-    sampleLanguage: "python",
-    sampleCode: SUPPORTED_LANGUAGES[0].code,
-    previewTitle: "Quick Context",
-    previewQuote:
-      "Our product and engineering teammates finally speak the same language when walking through features.",
+  },
+];
+
+export const AUDIENCE_INDEX = [
+  {
+    index: "01",
+    role: "Students",
+    headline: "Finish assignments with real understanding.",
+    body: "Turn dense lecture snippets and textbook loops into calm study notes you actually remember on exam day.",
+    sampleLang: "cpp",
   },
   {
-    id: "educators",
-    label: "Teachers & Study Groups",
-    badge: "Better Walkthroughs",
-    headline: "Create clean, beginner-friendly walkthroughs for any lesson.",
-    description:
-      "Turn live classroom examples into crisp, easy-to-follow handouts. Paste an example, grab the plain-English steps, and share them with your group.",
-    highlights: [
-      "Consistent, bite-sized steps students can follow at their own pace",
-      "One-click copy for slides, handouts, and group chats",
-      "Clean layout that looks great on classroom screens and phones",
-    ],
-    sampleLanguage: "java",
-    sampleCode: SUPPORTED_LANGUAGES[3].code,
-    previewTitle: "Lesson Prep in Seconds",
-    previewQuote:
-      "I use it before workshops to draft clear plain-English notes for every code example I teach.",
+    index: "02",
+    role: "Founders & PMs",
+    headline: "Follow technical discussions with confidence.",
+    body: "Read pricing rules, feature logic, or data scripts in plain English before your next product sync.",
+    sampleLang: "javascript",
+  },
+  {
+    index: "03",
+    role: "Career Switchers",
+    headline: "Bridge the gap from tutorials to real projects.",
+    body: "Stop guessing why an example works. Unpack unfamiliar patterns line by line at your own pace.",
+    sampleLang: "python",
+  },
+  {
+    index: "04",
+    role: "Self-Taught Creators",
+    headline: "Customize starter code without breaking it.",
+    body: "See what every section does before you tweak a template for your portfolio, newsletter, or side business.",
+    sampleLang: "java",
   },
 ];
