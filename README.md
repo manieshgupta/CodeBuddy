@@ -30,11 +30,13 @@
 
 ## Visual Preview
 
-| Landing Page & 3D Code-to-Clarity Prism (`/`) | Interactive Split-Pane Workspace (`/explainer`) |
-| :---: | :---: |
-| ![CodeBuddy landing page hero with 3D layered prism](client/public/screenshots/hero-preview.png) | ![CodeBuddy split-pane code explainer workspace](client/public/screenshots/workspace-demo.png) |
+### Landing Page & 3D Code-to-Clarity Prism (`/`)
+![CodeBuddy landing page hero with 3D layered prism](client/public/screenshots/hero-preview.png)
 
-> **Try it live:** Visit **[https://codebuddy123.vercel.app/](https://codebuddy123.vercel.app/)** for the interactive landing page and **[https://codebuddy123.vercel.app/explainer](https://codebuddy123.vercel.app/explainer)** for the workspace.
+### Interactive Split-Pane Workspace (`/explainer`)
+![CodeBuddy split-pane code explainer workspace](client/public/screenshots/workspace-demo.png)
+
+> **Try it live:** **[https://codebuddy123.vercel.app/](https://codebuddy123.vercel.app/)**
 
 ---
 
