@@ -39,7 +39,7 @@ const Header = ({ onPickExample, onOpenHistory, historyCount = 0 }) => {
         {/* Right: Example Dropdown, History Drawer Button, Home Link */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Try an Example Dropdown */}
-          <div ref={menuRef} className="relative">
+          <div ref={menuRef} className="sm:relative">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -59,7 +59,7 @@ const Header = ({ onPickExample, onOpenHistory, historyCount = 0 }) => {
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl border border-[#E4E0D8] bg-white p-2 shadow-[0_24px_48px_-16px_rgba(20,20,19,0.16)] z-50"
+                className="absolute top-full right-4 left-4 z-50 mt-2 max-h-[70vh] origin-top overflow-y-auto rounded-2xl border border-[#E4E0D8] bg-white p-2 shadow-[0_24px_48px_-16px_rgba(20,20,19,0.16)] sm:right-0 sm:left-auto sm:w-72 sm:max-w-[calc(100vw-2rem)] sm:origin-top-right"
               >
                 <p className="px-3 pt-1.5 pb-1 font-mono text-[10.5px] font-semibold tracking-wider text-[#8A867E] uppercase">
                   Everyday Presets

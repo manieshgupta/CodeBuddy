@@ -16,3 +16,6 @@ build/
 
 # Vercel
 .vercel/
+
+# Private interview prep notes
+INTERVIEW_PREP.md
