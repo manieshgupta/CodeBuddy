@@ -29,7 +29,7 @@ const SplitSheetTranslator = () => {
   return (
     <section
       id="live-demo"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       {/* Editorial Section Header */}
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

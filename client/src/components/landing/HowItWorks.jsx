@@ -13,7 +13,7 @@ const HowItWorks = () => {
   return (
     <section
       id="how-it-works"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="max-w-2xl">
         <span className="inline-flex items-center rounded-full border border-[#E4E0D8] bg-white px-3.5 py-1 text-xs font-semibold text-[#5C5A55]">
